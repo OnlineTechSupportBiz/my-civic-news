@@ -1,0 +1,56 @@
+# Copyright (c) 2026 Online Tech Suppport LLC. All rights reserved.
+# Apache config. The document root is this directory; the application itself
+# lives one level up in ../app, so nothing but assets/, sitemap files, robots.txt
+# and index.php is reachable over HTTP.
+#
+# Mirrors what the layout already guarantees: every request that is not a real
+# static file goes to the front controller.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+ServerSignature Off
+
+# debug traces stay off unless a host turns them on
+# SetEnv APP_DEBUG 0
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+</IfModule>
+
+# ---- strays that should never be fetched ----
+# dotfiles (.env, .git, .htaccess), backups, and any data/doc file dropped here by mistake
+RedirectMatch 404 ^/\.(?!well-known)
+<FilesMatch "\.(log|md|sql|lock|env|ini|dist|bak|swp|orig|tgz|zip|json)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.htaccess$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # a real static file (asset, sitemap, robots.txt) is served by Apache
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_URI} !\.php$
+    RewriteRule ^ - [L]
+
+    # everything else, including unknown .php paths, is the front controller's job
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# fallback when mod_rewrite is missing: at least keep the PHP engine away from
+# files that are not entry points
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 /index.php
+</IfModule>

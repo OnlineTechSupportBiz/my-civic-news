@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Online Tech Suppport LLC. All rights reserved.
+.venv/
+.env
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+
+# run output, not source. logs/.gitkeep keeps the directory so cron's shell redirect
+# (`>> logs/cron.out`) has somewhere to write on a fresh clone.
+logs/*
+!logs/.gitkeep
+data/

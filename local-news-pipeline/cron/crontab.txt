@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Online Tech Suppport LLC. All rights reserved.
+# >>> local-news-pipeline (managed by tools/install_cron.py) >>>
+# local-news-pipeline crontab
+#
+# Install with `python3 tools/install_cron.py`, which fills in this checkout's path and
+# swaps everything between the two markers. Lines outside the markers are left alone.
+#
+# Times are wall clock on the host. Debian's cron (3.0pl1) ignores CRON_TZ, so a CRON_TZ
+# line installs and changes nothing.
+#
+# Every bucket polls every 2 days, one hour apart. The hour only spaces the STARTS: the
+# weekly and biweekly batches run for hours, so cron/common.py also takes one batch lock
+# and a tick that finds another bucket still running waits for it instead of scraping at
+# the same time. Reference: the daily batch of 7 cities takes about 16 min.
+#
+#   05:15  daily      7 cities   16 min
+#   06:15  2_day      5 cities   15 min
+#   07:15  weekly    41 cities   hours
+#   08:15  biweekly  28 cities   hours
+#   09:15  monthly   10 cities   120d lookback
+#
+# */2 on day-of-month gives 1,3,5...31, so a 31 day month runs the 31st and the 1st back
+# to back. Harmless: the source hash dedupe skips documents the extra tick already saw.
+#
+# REDIS_URL and LD_LIBRARY_PATH are deliberately absent: Vixie cron rejects an assignment
+# with an empty value ("bad minute"), so `REDIS_URL=` will not install. Both default
+# correctly (redis_url defaults to "", which means the database cache).
+#
+# DATABASE_URL / LLM_* are NOT set here. cron/common.py load_dotenv() reads them from
+# <project>/.env, which is the single source of truth; anything set in this crontab wins
+# over .env (load_dotenv uses setdefault), so keep pipeline settings in .env.
+15 5 */2 * *    @PROJECT@/cron/daily.py    >> @PROJECT@/logs/cron.out 2>&1
+15 6 */2 * *    @PROJECT@/cron/2_day.py    >> @PROJECT@/logs/cron.out 2>&1
+15 7 */2 * *    @PROJECT@/cron/weekly.py   >> @PROJECT@/logs/cron.out 2>&1
+15 8 */2 * *    @PROJECT@/cron/biweekly.py >> @PROJECT@/logs/cron.out 2>&1
+15 9 */2 * *    @PROJECT@/cron/monthly.py  >> @PROJECT@/logs/cron.out 2>&1
+#
+# OPTIONAL, another app: rebuild the front end's sitemap at 04:45. Uncomment and point it
+# at your own web root if you serve a site off this database.
+# 45 4 * * *    /usr/bin/php /path/to/local-news-app/app/cron/sitemap.php >> /path/to/local-news-app/app/cache/sitemap.log 2>&1
+# <<< local-news-pipeline <<<

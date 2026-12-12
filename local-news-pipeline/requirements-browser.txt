@@ -1,0 +1,7 @@
+# Copyright (c) 2026 Online Tech Suppport LLC. All rights reserved.
+# Only needed by the three portals behind a JavaScript challenge (St. Johns, Parker,
+# Superior). Installed by the cron bootstrap when INSTALL_BROWSERS=1, which also runs
+# `playwright install chromium`. scrapling itself is already in requirements.txt; the
+# [fetchers] extra adds patchright and msgspec, which its stealth engine imports.
+scrapling[fetchers]>=0.5
+playwright>=1.44

@@ -1,0 +1,115 @@
+# Copyright (c) 2026 Online Tech Suppport LLC. All rights reserved.
+# /config/cities.yaml
+# platform options: legistar, granicus, civicplus, primegov, boarddocs, generic
+# status options: ready, needs_adapter, blocked
+defaults: {platform: null, source_url: null, status: needs_adapter, enabled: false, style_notes: null}
+
+cities:
+  # Apache
+  - {slug: eagar, name: Eagar, county: Apache, platform: eagar, source_url: 'https://portal.omt-appserver.com/public/town-of-eagar-az/town-council', status: ready, enabled: true}
+  - {slug: springerville, name: Springerville, county: Apache, platform: springerville, source_url: 'https://towncloud.io/go/springerville-az/agendas', status: ready, enabled: true}
+  - {slug: st-johns, name: St. Johns, county: Apache, platform: st-johns, source_url: 'https://www.stjohnsaz.gov/page/meetings-agendas', status: ready, enabled: true}
+  # Cochise
+  - {slug: benson, name: Benson, county: Cochise, platform: benson, source_url: 'https://www.bensonaz.gov/AgendaCenter', status: ready, enabled: true}
+  - {slug: bisbee, name: Bisbee, county: Cochise, platform: bisbee, source_url: 'https://www.bisbeeaz.gov/AgendaCenter', status: ready, enabled: true}
+  - {slug: douglas, name: Douglas, county: Cochise, platform: douglas, source_url: 'https://www.douglasaz.gov/agendacenter', status: ready, enabled: true}
+  - {slug: huachuca-city, name: Huachuca City, county: Cochise, platform: huachuca-city, source_url: 'https://huachucacityaz.gov/town-government/council-agendas-minutes/', status: ready, enabled: true}
+  - {slug: sierra-vista, name: Sierra Vista, county: Cochise, platform: sierra-vista, source_url: 'https://www.sierravistaaz.gov/government/city-council/council-documents', status: ready, enabled: true}
+  - {slug: tombstone, name: Tombstone, county: Cochise, platform: tombstone, source_url: 'https://cityoftombstoneaz.gov/wp-json/wp/v2/twd_repository', status: ready, enabled: true}
+  - {slug: willcox, name: Willcox, county: Cochise, platform: willcox, source_url: 'https://willcox.az.gov/city-council-meetings-agendas-resolutions-1', status: ready, enabled: true}
+  # Coconino
+  - {slug: flagstaff, name: Flagstaff, county: Coconino, platform: flagstaff, source_url: 'https://public.destinyhosted.com/35247/agenda/', status: ready, enabled: true}
+  - {slug: fredonia, name: Fredonia, county: Coconino, platform: fredonia, source_url: 'https://www.fredoniaaz.gov/council-meeting', status: ready, enabled: true}
+  - {slug: page, name: Page, county: Coconino, platform: page, source_url: 'https://pageaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: sedona, name: Sedona, county: Yavapai, platform: sedona, source_url: 'https://www.sedonaaz.gov/your-government/meetings-documents', status: ready, enabled: true}
+  - {slug: tusayan, name: Tusayan, county: Coconino, platform: tusayan, source_url: 'https://public.destinyhosted.com/88729/agenda/', status: ready, enabled: true}
+  - {slug: williams, name: Williams, county: Coconino, platform: williams, source_url: 'https://www.williamsaz.gov/government/meetings/city_council', status: ready, enabled: true}
+  # Gila
+  - {slug: globe, name: Globe, county: Gila, platform: globe, source_url: 'https://public.destinyhosted.com/45623/agenda/', status: ready, enabled: true}
+  - {slug: hayden, name: Hayden, county: Gila, platform: hayden, source_url: 'https://townofhaydenaz.gov/meetings/', status: ready, enabled: true}
+  - {slug: miami, name: Miami, county: Gila, platform: miami, source_url: 'https://miamiaz.gov/departments/town-clerk/public-meetings/', status: ready, enabled: true}
+  - {slug: payson, name: Payson, county: Gila, platform: payson, source_url: 'https://payson.granicus.com/ViewPublisher.php?view_id=17', status: ready, enabled: true}
+  - {slug: star-valley, name: Star Valley, county: Gila, platform: star-valley, source_url: 'https://starvalleyaz.com/town-hall/agenda-and-minutes/', status: ready, enabled: true}
+  - {slug: winkelman, name: Winkelman, county: Gila, platform: winkelman, source_url: 'https://winkelmanaz.gov/meeting-minutes/', status: ready, enabled: true}
+  # Graham
+  - {slug: pima, name: Pima, county: Graham, platform: pima, source_url: 'https://pimatown.az.gov/town_council/agendas_and_minutes.php', status: ready, enabled: true}
+  - {slug: safford, name: Safford, county: Graham, platform: safford, source_url: 'https://www.cityofsafford.us/AgendaCenter', status: ready, enabled: true}
+  - {slug: thatcher, name: Thatcher, county: Graham, platform: thatcher, source_url: 'https://www.thatcher.az.gov/government/agendas/-folder-66', status: ready, enabled: true}
+  # Greenlee
+  - {slug: clifton, name: Clifton, county: Greenlee, platform: clifton, source_url: 'https://www.cliftonaz.com/', status: ready, enabled: true}
+  - {slug: duncan, name: Duncan, county: Greenlee, platform: duncan, source_url: 'https://duncanaz.us/home/government/town-meeting-agendas-minutes/', status: ready, enabled: true}
+  # La Paz
+  - {slug: parker, name: Parker, county: La Paz, platform: parker, source_url: 'https://www.townofparkeraz.com/documents/departments/town-clerk/council-agenda/25481818', status: ready, enabled: true}
+  - {slug: quartzsite, name: Quartzsite, county: La Paz, platform: quartzsite, source_url: 'https://www.ci.quartzsite.az.us/government/town_council/agendas___minutes.php', status: ready, enabled: true}
+  # Maricopa
+  - {slug: avondale, name: Avondale, county: Maricopa, platform: avondale, source_url: 'https://avondaleaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: buckeye, name: Buckeye, county: Maricopa, platform: buckeye, source_url: 'https://buckeyeaz.granicus.com/ViewPublisher.php?view_id=1', status: ready, enabled: true}
+  - {slug: carefree, name: Carefree, county: Maricopa, platform: carefree, source_url: 'https://public.destinyhosted.com/22733/agenda/', status: ready, enabled: true}
+  - {slug: cave-creek, name: Cave Creek, county: Maricopa, platform: cave-creek, source_url: 'https://public.destinyhosted.com/22832/agenda/', status: ready, enabled: true}
+  - {slug: chandler, name: Chandler, county: Maricopa, platform: chandler, source_url: 'https://www.chandleraz.gov/agendas', status: ready, enabled: true}
+  - {slug: el-mirage, name: El Mirage, county: Maricopa, platform: el-mirage, source_url: 'https://public.destinyhosted.com/agenda_publish.cfm?id=35647', status: ready, enabled: true}
+  - {slug: fountain-hills, name: Fountain Hills, county: Maricopa, platform: fountain-hills, source_url: 'https://fountainhillsaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: gila-bend, name: Gila Bend, county: Maricopa, platform: gila-bend, source_url: 'https://www.gilabendaz.org/AgendaCenter', status: ready, enabled: true}
+  - {slug: gilbert, name: Gilbert, county: Maricopa, platform: gilbert, source_url: 'https://gilbertaz.databankcloud.com/GilbertAgendaOnline/', status: ready, enabled: true}
+  - {slug: glendale, name: Glendale, county: Maricopa, platform: glendale, source_url: 'https://public.destinyhosted.com/agenda_publish.cfm?id=45363', status: ready, enabled: true}
+  - {slug: goodyear, name: Goodyear, county: Maricopa, platform: destiny, source_url: 'https://public.destinyhosted.com/46639/agenda/', status: ready, enabled: true}
+  - {slug: guadalupe, name: Guadalupe, county: Maricopa, platform: guadalupe, source_url: 'https://www.guadalupeaz.org/agendacenter', status: ready, enabled: true}
+  - {slug: litchfield-park, name: Litchfield Park, county: Maricopa, platform: litchfield-park, source_url: 'https://litchfieldparkaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: mesa, name: Mesa, county: Maricopa, platform: mesa, source_url: mesa, status: ready, enabled: true}
+  - {slug: paradise-valley, name: Paradise Valley, county: Maricopa, platform: paradise-valley, source_url: 'https://paradisevalleyaz.granicus.com/ViewPublisher.php?view_id=1', status: ready, enabled: true}
+  - {slug: peoria, name: Peoria, county: Maricopa, platform: peoria, source_url: 'https://peoriaaz.primegov.com/public/portal', status: ready, enabled: true}
+  - {slug: phoenix, name: Phoenix, county: Maricopa, platform: legistar, source_url: phoenix, status: ready, enabled: true, style_notes: "Pilot city. Council meets in formal and policy sessions."}
+  - {slug: queen-creek, name: Queen Creek, county: Maricopa, platform: queen-creek, source_url: 'https://queencreekaz.granicus.com/ViewPublisher.php?view_id=3', status: ready, enabled: true}
+  - {slug: scottsdale, name: Scottsdale, county: Maricopa, platform: scottsdale, source_url: 'https://www.scottsdaleaz.gov/agendas', status: ready, enabled: true}
+  - {slug: surprise, name: Surprise, county: Maricopa, platform: surprise, source_url: 'https://surpriseaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: tempe, name: Tempe, county: Maricopa, platform: hyland, source_url: 'https://tempe.hylandcloud.com/AgendaOnline/', status: ready, enabled: true}
+  - {slug: tolleson, name: Tolleson, county: Maricopa, platform: tolleson, source_url: 'https://tollesonaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: wickenburg, name: Wickenburg, county: Maricopa, platform: wickenburg, source_url: 'https://public.destinyhosted.com/94253/agenda/', status: ready, enabled: true}
+  - {slug: youngtown, name: Youngtown, county: Maricopa, platform: youngtown, source_url: 'https://www.youngtownaz.org/departments/town_clerk/search_the_archives.php', status: ready, enabled: true}
+  # Mohave
+  - {slug: bullhead-city, name: Bullhead City, county: Mohave, platform: bullhead-city, source_url: 'https://bullheadcity.granicus.com/ViewPublisher.php?view_id=6', status: ready, enabled: true}
+  - {slug: colorado-city, name: Colorado City, county: Mohave, platform: colorado-city, source_url: 'https://www.tocc.us/meetings', status: ready, enabled: true}
+  - {slug: kingman, name: Kingman, county: Mohave, platform: kingman, source_url: 'https://www.cityofkingman.gov/government/agendas-minutes/action-agendas/-folder-18', status: ready, enabled: true}
+  - {slug: lake-havasu-city, name: Lake Havasu City, county: Mohave, platform: lake-havasu-city, source_url: 'https://webapi.legistar.com/v1/lakehavasucity', status: ready, enabled: true}
+  # Navajo
+  - {slug: holbrook, name: Holbrook, county: Navajo, platform: holbrook, source_url: 'https://holbrookaz.gov/government/council-agenda', status: ready, enabled: true}
+  - {slug: pinetop-lakeside, name: Pinetop-Lakeside, county: Navajo, platform: pinetop-lakeside, source_url: 'https://www.pinetoplakesideaz.gov/AgendaCenter', status: ready, enabled: true}
+  - {slug: show-low, name: Show Low, county: Navajo, platform: show-low, source_url: 'https://showlowaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: snowflake, name: Snowflake, county: Navajo, platform: snowflake, source_url: 'https://www.snowflakeaz.gov/town-hall/town-council-meetings/', status: ready, enabled: true}
+  - {slug: taylor, name: Taylor, county: Navajo, platform: taylor, source_url: 'https://www.tayloraz.gov/town-hall/town-council-meetings/agenda-minutes/', status: ready, enabled: true}
+  - {slug: winslow, name: Winslow, county: Navajo, platform: winslow, source_url: 'https://winslowaz.suiteonemedia.com/', status: ready, enabled: true}
+  # Pima
+  - {slug: marana, name: Marana, county: Pima, platform: marana, source_url: 'https://public.destinyhosted.com/agenda_publish.cfm?id=62726', status: ready, enabled: true}
+  - {slug: oro-valley, name: Oro Valley, county: Pima, platform: oro-valley, source_url: 'https://public.destinyhosted.com/agenda_publish.cfm?id=67682', status: ready, enabled: true}
+  - {slug: sahuarita, name: Sahuarita, county: Pima, platform: sahuarita, source_url: 'https://pub-sahuarita.escribemeetings.com/meetingscalendarview.aspx?Expanded=Town+Council+Meeting&FillWidth=1', status: ready, enabled: true}
+  - {slug: south-tucson, name: South Tucson, county: Pima, platform: south-tucson, source_url: 'https://www.southtucsonaz.gov/meetings/recent', status: ready, enabled: true}
+  - {slug: tucson, name: Tucson, county: Pima, platform: tucson, source_url: 'https://tucsonaz.hylandcloud.com/221agendaonline/', status: ready, enabled: true}
+  # Pinal
+  - {slug: apache-junction, name: Apache Junction, county: Pinal, platform: apachejunction, source_url: apachejunction, status: ready, enabled: true}
+  - {slug: casa-grande, name: Casa Grande, county: Pinal, platform: casa-grande, source_url: 'https://casagrandeaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: coolidge, name: Coolidge, county: Pinal, platform: coolidge, source_url: 'https://coolidgecityaz.iqm2.com/Citizens/Calendar.aspx', status: ready, enabled: true}
+  - {slug: eloy, name: Eloy, county: Pinal, platform: eloy, source_url: 'https://eloyaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: florence, name: Florence, county: Pinal, platform: florence, source_url: 'https://www.florenceaz.gov/wp-json/wp/v2/media?search=agenda&per_page=100&orderby=date&order=desc', status: ready, enabled: true}
+  - {slug: kearny, name: Kearny, county: Pinal, platform: kearny, source_url: 'https://towncloud.io/go/kearny-az/agendas', status: ready, enabled: true}
+  - {slug: mammoth, name: Mammoth, county: Pinal, platform: mammoth, source_url: 'https://mammothaz.gov/council-agendas', status: ready, enabled: true}
+  - {slug: maricopa, name: Maricopa, county: Pinal, platform: maricopa, source_url: maricopa, status: ready, enabled: true, style_notes: "City of Maricopa is in Pinal County, not Maricopa County."}
+  - {slug: superior, name: Superior, county: Pinal, platform: superior, source_url: 'https://superioraz.gov/index.php/government/town-council/town-council-meeting-agendas?format=json', status: ready, enabled: true}
+  # Santa Cruz
+  - {slug: nogales, name: Nogales, county: Santa Cruz, platform: nogales, source_url: 'https://nogalesaz.granicus.com/ViewPublisher.php?view_id=1', status: ready, enabled: true}
+  - {slug: patagonia, name: Patagonia, county: Santa Cruz, platform: patagonia, source_url: 'https://patagonia-az.gov/mayor-council/meetings-agendas-minutes', status: ready, enabled: true}
+  # Yavapai
+  - {slug: camp-verde, name: Camp Verde, county: Yavapai, platform: camp-verde, source_url: 'https://campverde.az.gov/government/town_council/agendas_minutes.php', status: ready, enabled: true}
+  - {slug: chino-valley, name: Chino Valley, county: Yavapai, platform: chinovalley, source_url: 'https://chinovalleyaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: clarkdale, name: Clarkdale, county: Yavapai, platform: clarkdale, source_url: 'https://clarkdaleaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: cottonwood, name: Cottonwood, county: Yavapai, platform: cottonwood, source_url: 'https://cottonwoodaz.granicus.com/ViewPublisher.php?view_id=1', status: ready, enabled: true}
+  - {slug: dewey-humboldt, name: Dewey-Humboldt, county: Yavapai, platform: dewey-humboldt, source_url: 'https://dhaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: jerome, name: Jerome, county: Yavapai, platform: jerome, source_url: 'https://jerome-az.municodemeetings.com/meetings3', status: ready, enabled: true}
+  - {slug: prescott, name: Prescott, county: Yavapai, platform: prescott, source_url: 'https://prescottaz.api.civicclerk.com/v1', status: ready, enabled: true}
+  - {slug: prescott-valley, name: Prescott Valley, county: Yavapai, platform: prescott-valley, source_url: 'https://www.prescottvalley-az.gov/government/town_council/meeting_agendas_minutes.php', status: ready, enabled: true}
+  # Yuma
+  - {slug: san-luis, name: San Luis, county: Yuma, platform: san-luis, source_url: 'https://public.destinyhosted.com/72658/agenda/', status: ready, enabled: true}
+  - {slug: somerton, name: Somerton, county: Yuma, platform: somerton, source_url: 'https://cityofsomerton.civicweb.net/Portal/MeetingTypeList.aspx', status: ready, enabled: true}
+  - {slug: wellton, name: Wellton, county: Yuma, platform: wellton, source_url: 'https://www.welltonaz.gov/AgendaCenter', status: ready, enabled: true}
+  - {slug: yuma, name: Yuma, county: Yuma, platform: yuma, source_url: 'https://webapi.legistar.com/v1/yuma-az', status: ready, enabled: true}
+  # Navajo Nation (tribal, spans AZ/NM/UT, sits under the Arizona index)
+  - {slug: navajo-nation, name: Navajo Nation, county: Navajo, platform: navajo-nation, source_url: 'https://dibb.nnols.org/publicreporting.aspx', status: ready, enabled: true, style_notes: 'The Navajo Nation Council is a tribal legislature, not a city council. Delegates sponsor legislation, the Speaker presides, and the President signs or vetoes. Committees are Resources and Development, Budget and Finance, Naabik''iyati, Health Education and Human Services, and Law and Order. A resolution is the usual instrument. Write for readers who live on or near the Nation and name the chapter and agency a measure touches.'}
