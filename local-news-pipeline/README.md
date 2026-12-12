@@ -27,8 +27,8 @@ depends on an editor or agent being open.
 ## Install
 
 ```bash
-git clone <this repo> local-news-pipeline
-cd local-news-pipeline
+git clone https://github.com/OnlineTechSupportBiz/my-civic-news
+cd my-civic-news/local-news-pipeline
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/pip install -e .

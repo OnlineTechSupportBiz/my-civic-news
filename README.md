@@ -155,8 +155,8 @@ an API key for any OpenAI compatible model (OpenAI, OpenRouter, a local Ollama, 
 already pay for). No Redis, no Docker, no browser daemon, no message queue.
 
 ```bash
-git clone https://github.com/yourname/mycivicnews.com
-cd mycivicnews.com
+git clone https://github.com/OnlineTechSupportBiz/my-civic-news
+cd my-civic-news
 
 # the pipeline: fetches, reads, writes
 cd local-news-pipeline
