@@ -198,6 +198,81 @@ new install always hits them.
 - **It is honest about the AI.** Human approval, source links, and a visible check on every
   story before it goes out.
 
+## Security
+
+Three scanners, run against this repo and its deps, then against the site with a dev server
+up. Everything actionable they found is fixed, and the commands are below so you can repeat
+the whole thing on your own fork.
+
+**Result of the last run:** semgrep 517 rules over 253 files, 3 findings, all reviewed and
+false positives. Trivy 0 vulnerabilities, 0 secrets, 0 misconfigurations. OWASP ZAP baseline
+0 FAIL, 12 WARN, 56 PASS.
+
+### What the scans caught, and what was done
+
+- **PHP version disclosure.** `X-Powered-By` is now removed in `Security::headers()` and in
+  `.htaccess`.
+- **Inline scripts breaking the CSP.** `script-src` is `'self'` with no `unsafe-inline`. The
+  five `onclick=` handlers were moved to delegated `data-confirm` / `data-popup` listeners in
+  `assets/js/app.js`.
+- **Missing isolation headers.** `Cross-Origin-Opener-Policy` and
+  `Cross-Origin-Resource-Policy` are sent on every response and every static file.
+- **Path traversal in the dev router.** `dev-router.php` now bounds the resolved path with
+  `realpath()` plus a `WEB_ROOT` prefix check before serving anything.
+- **Two vulnerable packages.** `league/commonmark` 2.10.12 and `phpmailer/phpmailer` 7.5, which
+  cleared 11 advisories: a ReDoS in markdown parsing and a header injection in mail.
+- **No secrets in the tree.** `.env` is git ignored, `.env.example` holds placeholders, and
+  the secret scanner comes back clean.
+
+The baseline every response gets: `X-Content-Type-Options: nosniff`, `X-Frame-Options:
+SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, a `Permissions-Policy` that
+turns off geolocation, microphone and camera, HSTS on HTTPS, and a CSP of
+`default-src 'self'` with `object-src 'none'` and `frame-ancestors 'self'`.
+
+### What still shows up, and why it is fine
+
+- **CSP `style-src 'unsafe-inline'`.** The templates use 34 `style="..."` attributes. They
+  are static, not user input.
+- **SRI missing on Google Fonts.** The stylesheet URL is versioned and Google publishes no stable
+  hash. Self host the fonts if that matters to you.
+- **No `Cross-Origin-Embedder-Policy`.** Adding `require-corp` breaks the Google Fonts
+  stylesheet, which sends no CORP header. Deliberate trade.
+- **semgrep: 2 non-literal redirect, 1 non-literal import.** `Controller::redirect()` funnels
+  through `Security::safeRedirect()`, which requires a leading `/`, rejects `//`, `/\` and
+  control characters. `tools/host_check.py` imports from the fixed `TIERS` constant.
+- **ZAP: 12 WARN.** SRI, COEP, CORP on static assets, cookie flags on the dev server, unix
+  timestamps in `Expires` headers, and two false positives: an article that contains the
+  words "under construction" and a doc comment in `app.js`.
+
+### Run the scans yourself
+
+```bash
+# 1. static analysis for Python and PHP. Respects .gitignore, so logs, the page cache
+#    and vendor stay out of the results
+docker run --rm -v "$PWD:/src" semgrep/semgrep:latest semgrep scan --config=auto \
+  --exclude=local-news-app/app/vendor --exclude=local-news-pipeline/.venv .
+
+# 2. dependencies, secrets and server config
+docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs /src \
+  --scanners vuln,secret,misconfig \
+  --skip-dirs local-news-app/app/vendor --skip-dirs local-news-pipeline/.venv
+
+# 3. python packages. requirements.txt uses version floors, so scan what is installed
+local-news-pipeline/.venv/bin/pip freeze > /tmp/pyfreeze.txt
+docker run --rm -v /tmp/pyfreeze.txt:/src/requirements.txt:ro aquasec/trivy:latest \
+  fs /src --scanners vuln
+
+# 4. the running site. Baseline scan, no login needed, crawls what it can reach
+php -S 127.0.0.1:8767 -t public_html dev-router.php &
+mkdir -p /tmp/zap && docker run --rm --network=host -v /tmp/zap:/zap/wrk:rw \
+  zaproxy/zap-stable:latest zap-baseline.py -t http://127.0.0.1:8767 -r report.html
+```
+
+On Docker Desktop, swap `--network=host` for `-t http://host.docker.internal:8767`. Set
+`APP_DEBUG=0` in `.env` before scanning, or ZAP reports the debug flag on its own.
+
+Found something we missed? Open an issue with the tool, the rule or alert name, and the URL.
+
 ## Who made it
 
 Built and run for [mycivicnews.com](https://mycivicnews.com), then turned into a template
