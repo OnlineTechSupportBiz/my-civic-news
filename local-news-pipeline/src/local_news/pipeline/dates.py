@@ -75,6 +75,13 @@ def _pattern_years(text: str, month: int, day: int) -> list[int]:
         re.IGNORECASE,
     ):
         found.append(_year(m.group(1)))
+    # 20th day of October 2026 (legal/agenda wording)
+    for m in re.finditer(
+        rf"\b0?{day}(?:st|nd|rd|th)?\s+day\s+of\s+(?:{alt})\.?[,\s]{{1,3}}{YEAR}",
+        text,
+        re.IGNORECASE,
+    ):
+        found.append(_year(m.group(1)))
     # 12/15/2025, 12-15-25
     for m in re.finditer(rf"\b0?{month}[/-]0?{day}[/-]{YEAR}", text):
         found.append(_year(m.group(1)))
